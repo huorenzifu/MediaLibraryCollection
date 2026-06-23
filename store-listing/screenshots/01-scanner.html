@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Screenshot - 媒体采集</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1280px; height: 800px; overflow: hidden;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #dbeafe 100%);
+      font-family: Inter, "Segoe UI", sans-serif;
+      display: flex; align-items: center; justify-content: center; gap: 48px;
+    }
+    .browser {
+      width: 720px; background: #fff; border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(15,23,42,.15); overflow: hidden;
+    }
+    .browser-bar { background: #f1f5f9; padding: 12px 16px; display: flex; gap: 8px; align-items: center; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #f87171; } .dot.y { background: #fbbf24; } .dot.g { background: #4ade80; }
+    .url { flex: 1; margin-left: 12px; background: #fff; border-radius: 6px; padding: 6px 12px; font-size: 13px; color: #64748b; }
+    .page { height: 360px; background: #0f172a; display: grid; place-items: center; color: #94a3b8; font-size: 14px; }
+    .popup {
+      width: 380px; min-height: 520px; background: #f8fafc; border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(15,23,42,.2); padding: 18px;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .eyebrow { color: #64748b; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { font-size: 24px; color: #1f2937; margin-top: 4px; }
+    .badge { background: #dbeafe; color: #1d4ed8; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+    .tabs { display: flex; background: #e2e8f0; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+    .tabs span { flex: 1; text-align: center; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; color: #475569; }
+    .tabs span.active { background: #fff; color: #1d4ed8; }
+    .btn-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; font-size: 14px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #dbeafe; color: #1d4ed8; }
+    .status { color: #475569; font-size: 14px; margin-bottom: 14px; line-height: 1.5; }
+    .filters { display: flex; gap: 6px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+    .filters span { flex: 1; text-align: center; padding: 8px 6px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #475569; }
+    .filters span.active { background: #dbeafe; color: #1d4ed8; }
+    .card { display: grid; grid-template-columns: 64px 1fr; gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px; margin-bottom: 10px; }
+    .thumb { width: 64px; height: 64px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #2563eb); display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; }
+    .card strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .card small { display: block; color: #64748b; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .title-block h2 { font-size: 36px; color: #1e293b; margin-bottom: 12px; }
+    .title-block p { font-size: 18px; color: #475569; max-width: 360px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="title-block">
+    <h2>一键扫描<br/>页面媒体</h2>
+    <p>自动发现 DOM、懒加载与网络请求中的图片、视频、音频资源</p>
+  </div>
+  <div class="browser">
+    <div class="browser-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="url">https://example.com/creative-assets</div></div>
+    <div class="page">▶ 网页视频播放器 · 背景音频 · 图片素材</div>
+  </div>
+  <div class="popup">
+    <div class="header">
+      <div><div class="eyebrow">Media Library</div><h1>媒体采集</h1></div>
+      <span class="badge">12 已保存</span>
+    </div>
+    <div class="tabs"><span class="active">采集</span><span>媒体库</span><span>归档</span></div>
+    <div class="btn-row">
+      <button class="btn btn-primary">扫描当前页面</button>
+      <button class="btn btn-secondary">保存到媒体库</button>
+    </div>
+    <p class="status">扫描完成，发现 8 个可采集资源（视频 3 · 音频 2 · 图片 3）</p>
+    <div class="filters">
+      <span class="active">全部 8</span><span>图片 3</span><span>视频 3</span><span>音频 2</span>
+    </div>
+    <div class="card"><div class="thumb">视频</div><div><strong>产品宣传视频</strong><small>https://cdn.example.com/promo.mp4</small><small>来源：dom · 可下载</small></div></div>
+    <div class="card"><div class="thumb">音频</div><div><strong>背景音乐</strong><small>https://cdn.example.com/bgm.mp3</small><small>来源：network · 可下载</small></div></div>
+    <div class="card"><div class="thumb">图片</div><div><strong>封面图</strong><small>https://cdn.example.com/cover.jpg</small><small>来源：dom · 可下载</small></div></div>
+  </div>
+</body>
+</html>

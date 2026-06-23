@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Screenshot - 本地媒体库</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1280px; height: 800px; overflow: hidden;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 50%, #d1fae5 100%);
+      font-family: Inter, "Segoe UI", sans-serif;
+      display: flex; align-items: center; justify-content: center; gap: 48px;
+    }
+    .title-block h2 { font-size: 36px; color: #1e293b; margin-bottom: 12px; }
+    .title-block p { font-size: 18px; color: #475569; max-width: 360px; line-height: 1.6; }
+    .popup {
+      width: 380px; min-height: 560px; background: #f8fafc; border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(15,23,42,.2); padding: 18px;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .eyebrow { color: #64748b; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { font-size: 24px; color: #1f2937; margin-top: 4px; }
+    .badge { background: #dbeafe; color: #1d4ed8; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 700; }
+    .tabs { display: flex; background: #e2e8f0; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+    .tabs span { flex: 1; text-align: center; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; color: #475569; }
+    .tabs span.active { background: #fff; color: #1d4ed8; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; font-size: 13px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #dbeafe; color: #1d4ed8; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .status { color: #475569; font-size: 14px; margin-bottom: 14px; }
+    .summary { display: flex; gap: 16px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; background: #fff; color: #475569; font-size: 13px; margin-bottom: 14px; }
+    .card { display: grid; grid-template-columns: 64px 1fr; gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px; margin-bottom: 10px; }
+    .thumb { width: 64px; height: 64px; border-radius: 8px; background: linear-gradient(135deg, #059669, #10b981); display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; }
+    .card strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .card small { display: block; color: #64748b; font-size: 12px; }
+    .actions { display: flex; gap: 12px; margin-top: 8px; align-items: center; }
+    .check { font-size: 12px; color: #475569; font-weight: 700; }
+    .del { color: #dc2626; font-size: 12px; font-weight: 700; background: none; border: 0; }
+  </style>
+</head>
+<body>
+  <div class="title-block">
+    <h2>本地媒体库<br/>统一管理</h2>
+    <p>保存、筛选、选择媒体资源，支持索引 JSON 导入导出</p>
+  </div>
+  <div class="popup">
+    <div class="header">
+      <div><div class="eyebrow">Media Library</div><h1>本地媒体库</h1></div>
+      <span class="badge">12 已保存</span>
+    </div>
+    <div class="tabs"><span>采集</span><span class="active">媒体库</span><span>归档</span></div>
+    <div class="btn-row">
+      <button class="btn btn-primary">刷新媒体库</button>
+      <button class="btn btn-secondary">全选</button>
+      <button class="btn btn-secondary">清空选择</button>
+      <button class="btn btn-danger">清空媒体库</button>
+    </div>
+    <p class="status">本地媒体库共有 12 个资源，已选择 5 个</p>
+    <div class="summary"><span>视频 7</span><span>音频 5</span></div>
+    <div class="card">
+      <div class="thumb">视频</div>
+      <div>
+        <strong>产品宣传视频</strong>
+        <small>2026-06-20 保存 · dom</small>
+        <div class="actions"><span class="check">☑ 选择</span><button class="del">删除</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb">音频</div>
+      <div>
+        <strong>背景音乐</strong>
+        <small>2026-06-20 保存 · network</small>
+        <div class="actions"><span class="check">☑ 选择</span><button class="del">删除</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb">视频</div>
+      <div>
+        <strong>教程录屏</strong>
+        <small>2026-06-19 保存 · network</small>
+        <div class="actions"><span class="check">☐ 选择</span><button class="del">删除</button></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
